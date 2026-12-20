@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACADICIA — Attention Project Participant Workbook</title>
+  <meta name="description" content="A six-week guided programme in attention, everyday behaviour and active reading." />
+
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clarte: {
+              light: '#fbfaf7',
+              canvas: '#e4e0d7',
+              dark: '#b6b2a8',
+              muted: '#7e7b76',
+              ink: '#3a3836',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --light: #fbfaf7;
+      --canvas: #e4e0d7;
+      --dark: #b6b2a8;
+      --muted: #7e7b76;
+      --ink: #3a3836;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--canvas);
+      overflow-x: hidden;
+    }
+
+    /* Raised Neumorphic Surface */
+    .neu-card {
+      background: var(--canvas);
+      border-radius: 26px;
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+    }
+
+    /* Subtle Raised Pill / Button */
+    .neu-btn {
+      cursor: pointer;
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 999px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.2s ease, transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .neu-btn:hover {
+      transform: translateY(-1px);
+    }
+    .neu-btn:active {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      transform: translateY(0);
+    }
+
+    /* Active Dark CTA / Active Pill */
+    .neu-btn-dark,
+    .neu-btn.active {
+      cursor: pointer;
+      background: var(--ink);
+      color: var(--light);
+      border-radius: 999px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .neu-btn-dark:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .neu-btn-dark:active {
+      transform: translateY(0);
+      opacity: 0.86;
+    }
+
+    /* Pressed / Inset Surface */
+    .neu-inset {
+      background: var(--canvas);
+      border-radius: 20px;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+    }
+
+    /* Floating Navigation Pill */
+    .neu-nav {
+      background: var(--canvas);
+      border-radius: 999px;
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+    }
+
+    /* Expandable Neumorphic Accordion Row */
+    .neu-row {
+      background: var(--canvas);
+      border-radius: 20px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.25s ease;
+    }
+    .neu-row.open {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .acc-item[data-open="true"] .accordion-content {
+      max-height: 2200px;
+    }
+    .accordion-caret {
+      transition: transform 0.24s ease;
+      display: inline-block;
+    }
+    .acc-item[data-open="true"] .accordion-caret {
+      transform: rotate(180deg);
+    }
+
+    /* Inset Neumorphic Form Controls */
+    .neu-input {
+      width: 100%;
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.875rem;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .neu-input::placeholder {
+      color: var(--muted);
+    }
+    .neu-input:focus {
+      outline: none;
+      border-color: var(--dark);
+    }
+
+    .prose-measure {
+      max-width: 64ch;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Circular Dial Timer */
+    .dial-outer {
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      background: var(--canvas);
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dial-inner {
+      width: 182px;
+      height: 182px;
+      border-radius: 9999px;
+      background: var(--canvas);
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .dial-svg {
+      position: absolute;
+      inset: 5px;
+      width: 172px;
+      height: 172px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .dial-track {
+      fill: none;
+      stroke: rgba(58, 56, 54, 0.14);
+      stroke-width: 3;
+    }
+    .dial-progress {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    /* View switching */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Mobile bottom navigation active pill */
+    .bnav-btn {
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .bnav-btn.active {
+      background: var(--ink);
+      color: var(--light);
+    }
+
+    @media (max-width: 1023px) {
+      body {
+        padding-bottom: 96px;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-clarte-canvas text-clarte-ink min-h-screen flex flex-col">
+
+  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+    <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigate('overview')" class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
+        ACADICIA
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-2 text-[11px] tracking-[0.16em] uppercase font-medium" aria-label="Primary Navigation">
+        <button type="button" data-nav="overview" onclick="navigate('overview')" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Overview</button>
+        <button type="button" data-nav="weeks" onclick="navigate('weeks')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Weeks 1–6</button>
+        <button type="button" data-nav="tracker" onclick="navigate('tracker')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Tracker</button>
+        <button type="button" data-nav="timer" onclick="navigate('timer')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Timer</button>
+        <button type="button" data-nav="plan" onclick="navigate('plan')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">My Plan</button>
+      </nav>
+
+      <button type="button" onclick="resetWorkbookPrompt()" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
+        Reset Notes
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- 1. OVERVIEW                                               -->
+    <!-- ========================================================= -->
+    <section id="view-overview" class="page-view active" aria-label="Overview">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
+
+        <!-- HERO -->
+        <div class="neu-card p-8 sm:p-12 md:p-16">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">Acadicia Attention Project · Participant Workbook</p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.4rem] font-normal leading-[1.12] text-clarte-ink mb-5">
+              A six-week guided programme in attention, everyday behaviour and active reading.
+            </h1>
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-8">
+              Understand. Observe. Practise. Reflect. Measure. Designed to help you notice how your attention shifts, stay with chosen activities when reasonable, return after lapses, and engage with information deliberately.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button type="button" onclick="navigate('weeks')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Open Weeks 1–6</button>
+              <button type="button" onclick="navigate('tracker')" class="neu-btn px-7 py-3.5 text-sm font-medium">Progress Tracker</button>
+              <button type="button" onclick="navigate('plan')" class="neu-btn px-7 py-3.5 text-sm font-medium">Personal Attention Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-STEP SEQUENCE -->
+        <div class="space-y-5">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Learning Sequence</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">Five steps, one weekly loop</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Understand</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Learn the idea behind the week's skill.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Observe</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Notice how it appears in your own life.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Practise</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Try one small, clearly defined activity.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Reflect</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Consider what happened and what influenced it.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Measure</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Make a brief record to decide what to keep or adjust.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW TO USE & REQUIREMENTS -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="neu-card p-8 space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">How to use this programme</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Practical rules</h2>
+            <ul class="space-y-2.5 text-sm text-clarte-muted leading-relaxed list-disc list-inside">
+              <li>Complete the weeks in order; each has one main purpose and one central practice.</li>
+              <li>Read the short lessons, then do the activity.</li>
+              <li>Keep records simple and honest—for understanding, not proving performance.</li>
+              <li>If you miss a day, continue at the next realistic opportunity without restarting.</li>
+              <li>Use your real environment and choose rest when genuinely needed.</li>
+            </ul>
+          </div>
+
+          <div class="neu-card p-8 space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">What you need</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Setup &amp; rhythm</h2>
+            <ul class="space-y-2.5 text-sm text-clarte-muted leading-relaxed list-disc list-inside">
+              <li>A phone, tablet or computer with internet access.</li>
+              <li>A notebook or this browser workbook (saved locally in <code>localStorage</code>).</li>
+              <li>Reading material: a book, article, essay or suitable text.</li>
+              <li>A timer for baseline sessions and timed reading blocks.</li>
+            </ul>
+            <div class="neu-inset p-4 text-xs text-clarte-muted leading-relaxed">
+              <strong class="text-clarte-ink font-medium">Weekly loop:</strong> Learn → Practise → Review → Adjust → Practise again.
+            </div>
+          </div>
+        </div>
+
+        <!-- SIX-WEEK ROADMAP TABLE -->
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Roadmap</p>
+          <h2 class="font-serif text-3xl text-clarte-ink mb-6">Your six-week progression</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-clarte-dark/50 text-[11px] tracking-[0.16em] uppercase text-clarte-muted">
+                  <th class="py-3 pr-4">Week</th>
+                  <th class="py-3 pr-4">Focus</th>
+                  <th class="py-3 pr-4">What you will finish with</th>
+                  <th class="py-3 text-right">Open</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-clarte-dark/30">
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W1</td><td class="py-3.5 pr-4">Understanding your attention</td><td class="py-3.5 pr-4 text-clarte-muted">Starting record, two behaviour patterns and one focus area.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(1)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W2</td><td class="py-3.5 pr-4">Why you reach for stimulation</td><td class="py-3.5 pr-4 text-clarte-muted">Clearer picture of one switching pattern and a plan to test.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(2)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W3</td><td class="py-3.5 pr-4">Developing reading endurance</td><td class="py-3.5 pr-4 text-clarte-muted">Realistic reading block and repeatable return after lapses.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(3)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W4</td><td class="py-3.5 pr-4">Engaging with what you read</td><td class="py-3.5 pr-4 text-clarte-muted">One active-reading technique suited to your material.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(4)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W5</td><td class="py-3.5 pr-4">Managing impulses and transitions</td><td class="py-3.5 pr-4 text-clarte-muted">One small routine for a recurring everyday transition.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(5)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+                <tr><td class="py-3.5 pr-4 font-medium tabular-nums">W6</td><td class="py-3.5 pr-4">Consolidation and personal protocol</td><td class="py-3.5 pr-4 text-clarte-muted">Closing review and a Personal Attention Plan.</td><td class="py-3.5 text-right"><button type="button" onclick="openWeek(6)" class="neu-btn px-3.5 py-1.5 text-xs">Go</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- IMPORTANT NOTE -->
+        <div class="neu-inset p-7 sm:p-9">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Important note</p>
+          <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+            Acadicia Attention Project is an educational programme, not a clinical assessment or treatment. It does not diagnose or treat ADHD or any other condition. Your records are personal observations, not validated clinical measurements. If attention difficulties are seriously affecting your life, consider seeking appropriate professional advice.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. WEEKS 1–6 WORKBOOK                                      -->
+    <!-- ========================================================= -->
+    <section id="view-weeks" class="page-view" aria-label="Weeks 1 to 6 Workbook">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
+
+        <div class="neu-card p-8 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div class="prose-measure">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Guided Workbook</p>
+              <h1 class="font-serif text-4xl text-clarte-ink">Weeks 1–6</h1>
+            </div>
+            <span id="save-indicator" class="text-xs text-clarte-muted">Auto-saved locally</span>
+          </div>
+
+          <div class="grid grid-cols-6 gap-2.5 sm:gap-3" role="tablist" aria-label="Select Week">
+            <button type="button" id="week-tab-1" onclick="selectWeek(1)" class="neu-btn active py-3 text-xs font-semibold tabular-nums">W1</button>
+            <button type="button" id="week-tab-2" onclick="selectWeek(2)" class="neu-btn py-3 text-xs font-semibold tabular-nums">W2</button>
+            <button type="button" id="week-tab-3" onclick="selectWeek(3)" class="neu-btn py-3 text-xs font-semibold tabular-nums">W3</button>
+            <button type="button" id="week-tab-4" onclick="selectWeek(4)" class="neu-btn py-3 text-xs font-semibold tabular-nums">W4</button>
+            <button type="button" id="week-tab-5" onclick="selectWeek(5)" class="neu-btn py-3 text-xs font-semibold tabular-nums">W5</button>
+            <button type="button" id="week-tab-6" onclick="selectWeek(6)" class="neu-btn py-3 text-xs font-semibold tabular-nums">W6</button>
+          </div>
+        </div>
+
+        <div id="week-workbook-content" class="space-y-6"></div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. PROGRESS TRACKER                                       -->
+    <!-- ========================================================= -->
+    <section id="view-tracker" class="page-view" aria-label="Progress Tracker">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
+
+        <div class="neu-card p-8 sm:p-10">
+          <div class="prose-measure mb-6">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Your Progress Record</p>
+            <h1 class="font-serif text-4xl text-clarte-ink mb-3">Six milestones &amp; checkpoints</h1>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Mark a milestone when you have attempted its central practice and written a short review. This tracker records participation—not a grade or proof of improvement.
+            </p>
+          </div>
+
+          <div class="space-y-4" id="tracker-rows"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. PRACTICE TIMER                                         -->
+    <!-- ========================================================= -->
+    <section id="view-timer" class="page-view" aria-label="Practice Timer">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
+
+        <div class="neu-card p-8 sm:p-12 flex flex-col items-center text-center space-y-8">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Session Timer</p>
+            <h1 class="font-serif text-4xl text-clarte-ink mb-2">Reading &amp; observation blocks</h1>
+            <p class="text-sm text-clarte-muted">Choose a preset or enter custom minutes. Do not restart the timer for baseline lapses.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="setTimerMins(5)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">5 MIN</button>
+            <button type="button" onclick="setTimerMins(10)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">10 MIN</button>
+            <button type="button" onclick="setTimerMins(15)" class="neu-btn active px-4 py-2 text-xs font-semibold tabular-nums">15 MIN</button>
+            <button type="button" onclick="setTimerMins(20)" class="neu-btn px-4 py-2 text-xs font-semibold tabular-nums">20 MIN</button>
+          </div>
+
+          <div class="dial-outer">
+            <div class="dial-inner">
+              <svg class="dial-svg" viewBox="0 0 172 172" aria-hidden="true">
+                <circle class="dial-track" cx="86" cy="86" r="78" />
+                <circle id="dial-ring" class="dial-progress" cx="86" cy="86" r="78" stroke-dasharray="490.09" stroke-dashoffset="0" />
+              </svg>
+              <div class="relative z-10 text-center">
+                <div id="timer-display" class="font-serif text-4xl text-clarte-ink tabular-nums">15:00</div>
+                <div id="timer-status" class="text-[10px] tracking-[0.2em] uppercase text-clarte-muted mt-1">Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="timer-start-btn" onclick="toggleTimer()" class="neu-btn-dark px-7 py-3 text-sm font-medium">Start</button>
+            <button type="button" onclick="addLapse('I')" class="neu-btn px-5 py-3 text-sm font-medium">+ Internal (I)</button>
+            <button type="button" onclick="addLapse('E')" class="neu-btn px-5 py-3 text-sm font-medium">+ External (E)</button>
+            <button type="button" onclick="resetTimer()" class="neu-btn px-5 py-3 text-sm font-medium">Reset</button>
+          </div>
+
+          <div class="neu-inset px-6 py-3.5 text-xs text-clarte-ink tabular-nums flex flex-wrap gap-6">
+            <span>Internal lapses (I): <strong id="count-i">0</strong></span>
+            <span>External lapses (E): <strong id="count-e">0</strong></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. PERSONAL ATTENTION PLAN                                -->
+    <!-- ========================================================= -->
+    <section id="view-plan" class="page-view" aria-label="Personal Attention Plan">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-8">
+
+        <div class="neu-card p-8 sm:p-12 space-y-6">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Week 6 Deliverable</p>
+            <h1 class="font-serif text-4xl text-clarte-ink mb-3">Your Personal Attention Plan</h1>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Short enough to use on ordinary days, not an idealised routine that only works on perfect ones.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="plan-block" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Realistic reading or focused-work block</label>
+              <input id="plan-block" type="text" placeholder="Duration, typical time and place" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-low" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Smaller version for tired days</label>
+              <input id="plan-low" type="text" placeholder="e.g. 5–10 min or deliberate rest" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-env" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Helpful environmental condition</label>
+              <input id="plan-env" type="text" placeholder="One realistic adjustment" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-ifthen" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">If–Then plan / transition routine</label>
+              <input id="plan-ifthen" type="text" placeholder="If ___, then ___" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-return" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Return after a lapse</label>
+              <input id="plan-return" type="text" placeholder="How you re-enter the text" class="neu-input" oninput="savePlan()" />
+            </div>
+            <div>
+              <label for="plan-review" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Cognitive-engagement habit &amp; review date</label>
+              <input id="plan-review" type="text" placeholder="Prompt/recall + next review date" class="neu-input" oninput="savePlan()" />
+            </div>
+          </div>
+
+          <div class="neu-inset p-6 space-y-2 text-sm text-clarte-muted leading-relaxed prose-measure">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-ink font-semibold">A practical return sequence</p>
+            <p>1. Notice that attention has moved without self-criticism. 2. Find your place (reread the last sentence or paragraph that still makes sense). 3. Decide what is appropriate: continue, take a short break, address a practical need or stop. 4. Return when it makes sense.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-4 sm:px-6 pb-8">
+    <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-clarte-muted">
+      <div>
+        <p class="font-serif text-lg tracking-[0.2em] uppercase text-clarte-ink">ACADICIA</p>
+        <p class="mt-1">Attention Project · Understand · Observe · Practise · Reflect · Measure</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="navigate('overview')" class="neu-btn px-4 py-2">Overview</button>
+        <button type="button" onclick="navigate('weeks')" class="neu-btn px-4 py-2">Weeks 1–6</button>
+        <button type="button" onclick="navigate('tracker')" class="neu-btn px-4 py-2">Tracker</button>
+        <button type="button" onclick="navigate('plan')" class="neu-btn px-4 py-2">My Plan</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="lg:hidden fixed bottom-3 inset-x-4 z-40 neu-nav px-2 py-2 flex items-center justify-around text-[11px] font-medium" aria-label="Mobile navigation">
+    <button type="button" data-bnav="overview" onclick="navigate('overview')" class="bnav-btn active px-3 py-2">Home</button>
+    <button type="button" data-bnav="weeks" onclick="navigate('weeks')" class="bnav-btn px-3 py-2">Weeks</button>
+    <button type="button" data-bnav="tracker" onclick="navigate('tracker')" class="bnav-btn px-3 py-2">Track</button>
+    <button type="button" data-bnav="timer" onclick="navigate('timer')" class="bnav-btn px-3 py-2">Timer</button>
+    <button type="button" data-bnav="plan" onclick="navigate('plan')" class="bnav-btn px-3 py-2">Plan</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'acadicia_workbook_v1';
+
+    const WEEKS_DATA = [
+      {
+        week: 1,
+        milestone: 'Milestone 1 · Awareness',
+        title: 'Understanding Your Attention',
+        outcome: 'Create an honest starting picture of your attention, notice a few patterns and choose one area to work on.',
+        mainPractice: 'Complete three 15-minute baseline reading sessions over 3–5 days, plus one separate 10-minute practice. Keep baseline records unedited for Week 6.',
+        modules: [
+          { title: '1. Understanding attention (10–12 min)', summary: 'Sustained attention means staying engaged with relevant information over time, not never wandering.', prompt: 'Activity used, shift noticed (Yes/No/Unsure), return response, area of interest:' },
+          { title: '2. Notice your attention patterns (12–15 min + 24h)', summary: 'Map situation/cue → behaviour → immediate consequence across ordinary reading or study.', prompt: 'Cue → Behaviour → Consequence & category:' },
+          { title: '3. Establish your baseline (3 × 15 min)', summary: 'Three unfamiliar passages of similar length/difficulty. Rate alertness (1–5), tally I/E lapses, recall main idea + 2 points (0–3). Do not restart timer.', prompt: 'Session 1 / 2 / 3 notes & unusual conditions:' },
+          { title: '4. Understand your habits (10–12 min)', summary: 'Identify two recurring loops and draft one realistic If–Then plan.', prompt: 'Loop 1, Loop 2, If–Then plan & realism (1–5):' },
+          { title: '5. Your first attention practice (10 min)', summary: 'Read for 10 minutes without tallying lapses; write one informal sentence afterwards.', prompt: 'Completed, adjustment, return response, one-sentence reflection:' },
+          { title: '6. Your Week 1 attention report (8–10 min)', summary: 'Review records separately without combining into one score.', prompt: 'Sessions completed, one pattern, one cue, Week 2 priority:' }
+        ],
+        checkpoint: [
+          'Completed or honestly recorded three 15-minute baseline sessions across 3–5 days.',
+          'Used unfamiliar passages of broadly similar length and difficulty.',
+          'Used consistent I/E definitions and did not restart the timer.',
+          'Identified two behaviour loops and drafted one realistic If–Then plan.',
+          'Completed the 10-minute reading practice and Week 1 report.',
+          'Kept original baseline records for Week 6 comparison.'
+        ]
+      },
+      {
+        week: 2,
+        milestone: 'Milestone 2 · Recognition',
+        title: 'Why You Reach for Stimulation',
+        outcome: 'Understand one situation in which you switch towards immediately stimulating activity, identify what it provides, and test one different response.',
+        mainPractice: 'Observe an urge to switch, complete a five-minute low-input observation in a safe moment, and test your If–Then plan once.',
+        modules: [
+          { title: '1. Why we seek stimulation (8–10 min)', summary: 'Notice novelty, relief or friction before switching.', prompt: 'Activity, alternative, trigger & possible reason:' },
+          { title: '2. The reward behind the behaviour (8–10 min)', summary: 'Map immediate and later consequences without reducing everything to a single label.', prompt: 'Cue → Behaviour → Immediate/later consequence:' },
+          { title: '3. Recognise the urge to switch (6–8 min)', summary: 'Notice urges before, during or after acting; decide deliberately.', prompt: 'When noticed, prompt & choice:' },
+          { title: '4. Five minutes without optional input', summary: 'Short observation in a safe moment—not a detox or neurological reset.', prompt: 'Completed, what I noticed, one observation:' },
+          { title: '5. Practise a different response (8–10 min)', summary: 'Test and review your If–Then plan in an ordinary situation.', prompt: 'Plan tested, result, Keep/Adjust/Replace:' },
+          { title: '6. Your Week 2 behaviour report (5–7 min)', summary: 'Choose one adjustment to carry into Week 3.', prompt: 'Recurring situation, cue, adjustment, clarity (1–5):' }
+        ],
+        checkpoint: [
+          'Observed an ordinary moment of switching.',
+          'Identified a possible cue and immediate consequence.',
+          'Practised noticing an urge.',
+          'Completed the five-minute low-input observation if suitable.',
+          'Tested and reviewed one If–Then plan.',
+          'Completed the Week 2 report and selected one adjustment.'
+        ]
+      },
+      {
+        week: 3,
+        milestone: 'Milestone 3 · Endurance',
+        title: 'Developing Reading Endurance',
+        outcome: 'Choose a manageable reading duration, practise staying with text when stimulation drops, and learn a calm return after a lapse.',
+        mainPractice: 'Complete two or three progressive reading sessions at your chosen duration with calm re-entry.',
+        modules: [
+          { title: '1. What reading endurance involves', summary: 'Separate monitoring, persistence and recovery.', prompt: 'Chosen reading activity & hardest moment:' },
+          { title: '2. Set a realistic reading block', summary: 'Pick a sustainable duration plus a smaller version for tired days.', prompt: 'Planned duration, windows & smaller version:' },
+          { title: '3. Stay with the text when stimulation drops', summary: 'Try staying to the end of a paragraph/page when appropriate, not ignoring fatigue.', prompt: 'Extension attempted & decision:' },
+          { title: '4. Return after a lapse', summary: 'Re-enter calmly without inspecting every thought.', prompt: 'What helped / made returning harder:' },
+          { title: '5. Progressive reading practice (2–3 sessions)', summary: 'Read at a comfortable pace; write one sentence per session.', prompt: 'Sessions 1–3 notes:' },
+          { title: '6. Your Week 3 endurance report', summary: 'Select a workable duration for Week 4.', prompt: 'Sessions attempted, workable duration, adjustment:' }
+        ],
+        checkpoint: [
+          'Chose a realistic reading duration.',
+          'Scheduled windows and a smaller version for difficult days.',
+          'Practised staying to a natural boundary without ignoring fatigue.',
+          'Practised calm return without tallying every lapse.',
+          'Attempted two or three progressive sessions.',
+          'Completed the Week 3 endurance report.'
+        ]
+      },
+      {
+        week: 4,
+        milestone: 'Milestone 4 · Active Engagement',
+        title: 'Engaging With What You Read',
+        outcome: 'Move beyond staying with a text; notice unclear meaning and use one light technique to work with ideas.',
+        mainPractice: 'Complete two or three active-reading sessions using one prompt or targeted repair and brief recall.',
+        modules: [
+          { title: '1. Passive reading and the fluency illusion', summary: 'Familiarity is not the same as comprehension.', prompt: 'Paragraph summary & observation:' },
+          { title: '2. Notice when meaning breaks down', summary: 'Reread a key sentence, note a question or clarify a term.', prompt: 'Breakdown cause & chosen response:' },
+          { title: '3. Self-explanation or summarisation', summary: 'Pick one lightweight prompt suited to nonfiction or fiction.', prompt: 'Prompt & fit (1–5):' },
+          { title: '4. Retrieve without looking back', summary: 'Recall 1–3 points briefly, then check the text.', prompt: 'Recalled vs. missed/corrected:' },
+          { title: '5. Active reading practice (2–3 sessions)', summary: 'Keep it light—do not annotate every page.', prompt: 'Sessions & technique to keep:' },
+          { title: '6. Your Week 4 engagement report', summary: 'Decide what to keep, simplify or drop.', prompt: 'Most useful, simplify/drop, carry forward:' }
+        ],
+        checkpoint: [
+          'Explained a short paragraph in your own words.',
+          'Practised a targeted response to unclear meaning.',
+          'Selected one self-explanation or summarisation prompt.',
+          'Tried brief retrieval and checked the text.',
+          'Attempted two or three active-reading sessions.',
+          'Completed the Week 4 engagement report.'
+        ]
+      },
+      {
+        week: 5,
+        milestone: 'Milestone 5 · Application',
+        title: 'Managing Impulses and Everyday Transitions',
+        outcome: 'Take what you practised during reading into one recurring everyday transition and test a small routine.',
+        mainPractice: 'Test your transition routine across 3–5 ordinary days, recording when the transition does not occur.',
+        modules: [
+          { title: '1. Why transitions invite automatic behaviour', summary: 'Pick one concrete transition, not all of them.', prompt: 'Chosen transition & cue:' },
+          { title: '2. Work with fatigue and ordinary limits', summary: 'Define a low-energy version of the transition.', prompt: 'Typical energy & low-energy response:' },
+          { title: '3. Practise the deliberate pause', summary: 'Create a brief gap before choosing.', prompt: 'Pause attempted & feeling:' },
+          { title: '4. Design one simple transition routine', summary: 'Link an If–Then plan to an early observable cue.', prompt: 'If–Then routine & realism (1–5):' },
+          { title: '5. Everyday transition practice (3–5 days)', summary: 'Record occurrence, plan/pause and one line per day.', prompt: 'Days 1–5 log:' },
+          { title: '6. Your Week 5 everyday life report', summary: 'Decide whether to Keep, Adjust or Replace.', prompt: 'What helped, got in the way, decision:' }
+        ],
+        checkpoint: [
+          'Chose one specific recurring transition.',
+          'Created a realistic low-energy response.',
+          'Practised a brief pause when an urge arose.',
+          'Drafted an If–Then transition routine.',
+          'Tested across 3–5 ordinary days.',
+          'Completed the Week 5 report.'
+        ]
+      },
+      {
+        week: 6,
+        milestone: 'Milestone 6 · Independence',
+        title: 'Consolidation and Your Personal Attention Plan',
+        outcome: 'Repeat the Week 1 baseline procedure as closely as practical, review without overstating results, and build a sustainable plan.',
+        mainPractice: 'Complete three 15-minute closing sessions with comparable unfamiliar passages, compare separately with Week 1, and complete your Personal Attention Plan.',
+        modules: [
+          { title: '1. Prepare your closing comparison', summary: 'Locate Week 1 records and pick three comparable unfamiliar passages.', prompt: 'Records located & condition differences:' },
+          { title: '2. Complete your Week 6 assessment', summary: 'Same I/E definitions, alertness (1–5), recall (0–3) and timer rules.', prompt: 'Sessions 1–3 notes:' },
+          { title: '3. Review Week 1 and Week 6', summary: 'Compare measures separately; note what you cannot conclude.', prompt: 'Differences, similarities, reasonable/unreasonable conclusions:' },
+          { title: '4. Decide what to keep', summary: 'Sort strategies into KEEP, OPTIONAL and DROP FOR NOW.', prompt: 'KEEP / OPTIONAL / DROP FOR NOW:' },
+          { title: '5. Build your Personal Attention Plan', summary: 'Transfer your final plan to the My Plan tab.', prompt: 'Draft summary:' },
+          { title: '6. Closing reflection and next steps', summary: 'Name one realistic action for the next seven days.', prompt: 'Most useful lesson & next 7-day action:' }
+        ],
+        checkpoint: [
+          'Located and preserved original Week 1 records.',
+          'Selected three comparable unfamiliar passages.',
+          'Repeated three 15-minute sessions consistently.',
+          'Compared measures separately.',
+          'Recorded what changed and what cannot be concluded.',
+          'Sorted strategies and completed Personal Attention Plan.'
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let currentWeek = 1;
+
+    function defaultState() {
+      return {
+        notes: {},
+        checks: {},
+        tracker: Array.from({ length: 6 }, () => ({ started: false, attempted: false, reviewed: false })),
+        plan: { block: '', low: '', env: '', ifthen: '', returnNote: '', review: '' }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      const ind = document.getElementById('save-indicator');
+      if (ind) ind.textContent = 'Saved locally';
+    }
+
+    function navigate(view) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + view) || document.getElementById('view-overview');
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('bg-clarte-ink', active);
+        btn.classList.toggle('text-clarte-light', active);
+        btn.classList.toggle('text-clarte-muted', !active);
+      });
+
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bnav === view);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openWeek(week) {
+      navigate('weeks');
+      selectWeek(week);
+    }
+
+    function selectWeek(week) {
+      currentWeek = week;
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('week-tab-' + i).classList.toggle('active', i === week);
+      }
+      renderWeek(week);
+    }
+
+    function renderWeek(week) {
+      const w = WEEKS_DATA[week - 1];
+      const container = document.getElementById('week-workbook-content');
+
+      const modulesHtml = w.modules.map((m, idx) => {
+        const key = `w${week}_m${idx}`;
+        const val = state.notes[key] || '';
+        return `
+          <div class="acc-item neu-row px-6 py-1" data-open="${idx === 0 ? 'true' : 'false'}">
+            <button type="button" onclick="toggleAcc(this)" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="w-full py-4 flex items-center justify-between gap-4 text-left">
+              <span class="font-serif text-lg sm:text-xl text-clarte-ink">${m.title}</span>
+              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
+            </button>
+            <div class="accordion-content">
+              <div class="pb-6 space-y-3 prose-measure">
+                <p class="text-sm text-clarte-muted leading-relaxed">${m.summary}</p>
+                <label class="block text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-semibold">${m.prompt}</label>
+                <textarea rows="3" class="neu-input" oninput="updateNote('${key}', this.value)" placeholder="Write your observation or record...">${escapeHtml(val)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const checksHtml = w.checkpoint.map((label, idx) => {
+        const key = `w${week}_c${idx}`;
+        const checked = Boolean(state.checks[key]);
+        return `
+          <label class="flex items-start gap-3 text-sm text-clarte-ink cursor-pointer">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', this.checked)" class="mt-1 accent-[#3a3836]" />
+            <span class="text-clarte-muted">${label}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="neu-card p-8 sm:p-10 space-y-4">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">${w.milestone}</p>
+          <h2 class="font-serif text-3xl text-clarte-ink">Week ${w.week} · ${w.title}</h2>
+          <p class="text-sm text-clarte-ink leading-relaxed prose-measure"><strong class="font-medium">Outcome:</strong> ${w.outcome}</p>
+          <div class="neu-inset p-5 text-sm text-clarte-muted leading-relaxed prose-measure">
+            <strong class="text-clarte-ink font-medium">Central practice:</strong> ${w.mainPractice}
+          </div>
+        </div>
+
+        <div class="space-y-4">${modulesHtml}</div>
+
+        <div class="neu-card p-8 sm:p-10 space-y-4">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Week ${w.week} Checkpoint</p>
+          <h3 class="font-serif text-2xl text-clarte-ink">Review &amp; carry forward</h3>
+          <div class="space-y-2.5">${checksHtml}</div>
+        </div>
+      `;
+    }
+
+    function toggleAcc(button) {
+      const item = button.closest('.acc-item');
+      const isOpen = item.dataset.open === 'true';
+      item.dataset.open = String(!isOpen);
+      item.classList.toggle('open', !isOpen);
+      button.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    function updateNote(key, value) {
+      state.notes[key] = value;
+      saveState();
+    }
+
+    function toggleCheck(key, checked) {
+      state.checks[key] = checked;
+      saveState();
+    }
+
+    function renderTracker() {
+      const rows = document.getElementById('tracker-rows');
+      rows.innerHTML = WEEKS_DATA.map((w, idx) => {
+        const rec = state.tracker[idx] || { started: false, attempted: false, reviewed: false };
+        return `
+          <div class="neu-inset p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-muted font-medium">Week ${w.week} · ${w.milestone.split('·')[1].trim()}</p>
+              <h2 class="font-serif text-xl text-clarte-ink">${w.title}</h2>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs text-clarte-ink">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.started ? 'checked' : ''} onchange="setTracker(${idx}, 'started', this.checked)" /> Started</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.attempted ? 'checked' : ''} onchange="setTracker(${idx}, 'attempted', this.checked)" /> Practice attempted</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${rec.reviewed ? 'checked' : ''} onchange="setTracker(${idx}, 'reviewed', this.checked)" /> Review recorded</label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setTracker(idx, field, val) {
+      state.tracker[idx][field] = val;
+      saveState();
+    }
+
+    function loadPlanInputs() {
+      const p = state.plan;
+      document.getElementById('plan-block').value = p.block || '';
+      document.getElementById('plan-low').value = p.low || '';
+      document.getElementById('plan-env').value = p.env || '';
+      document.getElementById('plan-ifthen').value = p.ifthen || '';
+      document.getElementById('plan-return').value = p.returnNote || '';
+      document.getElementById('plan-review').value = p.review || '';
+    }
+
+    function savePlan() {
+      state.plan = {
+        block: document.getElementById('plan-block').value,
+        low: document.getElementById('plan-low').value,
+        env: document.getElementById('plan-env').value,
+        ifthen: document.getElementById('plan-ifthen').value,
+        returnNote: document.getElementById('plan-return').value,
+        review: document.getElementById('plan-review').value
+      };
+      saveState();
+    }
+
+    function resetWorkbookPrompt() {
+      if (!confirm('Clear all locally saved workbook notes, checkpoints, tracker marks and plan fields?')) return;
+      state = defaultState();
+      saveState();
+      renderWeek(currentWeek);
+      renderTracker();
+      loadPlanInputs();
+    }
+
+    /* Timer */
+    const RING_LEN = 2 * Math.PI * 78;
+    let totalSec = 15 * 60;
+    let remSec = totalSec;
+    let intervalId = null;
+    let countI = 0;
+    let countE = 0;
+
+    function setTimerMins(mins) {
+      clearInterval(intervalId);
+      intervalId = null;
+      totalSec = mins * 60;
+      remSec = totalSec;
+      document.getElementById('timer-start-btn').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Ready';
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        btn.textContent = 'Resume';
+        document.getElementById('timer-status').textContent = 'Paused';
+        return;
+      }
+      btn.textContent = 'Pause';
+      document.getElementById('timer-status').textContent = 'In session';
+      intervalId = setInterval(() => {
+        if (remSec > 0) {
+          remSec -= 1;
+          renderTimer();
+        } else {
+          clearInterval(intervalId);
+          intervalId = null;
+          btn.textContent = 'Start';
+          document.getElementById('timer-status').textContent = 'Completed';
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(intervalId);
+      intervalId = null;
+      remSec = totalSec;
+      countI = 0;
+      countE = 0;
+      document.getElementById('count-i').textContent = '0';
+      document.getElementById('count-e').textContent = '0';
+      document.getElementById('timer-start-btn').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Ready';
+      renderTimer();
+    }
+
+    function addLapse(type) {
+      if (type === 'I') {
+        countI += 1;
+        document.getElementById('count-i').textContent = String(countI);
+      } else {
+        countE += 1;
+        document.getElementById('count-e').textContent = String(countE);
+      }
+    }
+
+    function renderTimer() {
+      const m = String(Math.floor(remSec / 60)).padStart(2, '0');
+      const s = String(remSec % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const pct = totalSec ? (totalSec - remSec) / totalSec : 0;
+      document.getElementById('dial-ring').style.strokeDashoffset = String(RING_LEN * pct);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    renderWeek(1);
+    renderTracker();
+    loadPlanInputs();
+    renderTimer();
+  </script>
+</body>
+</html>
